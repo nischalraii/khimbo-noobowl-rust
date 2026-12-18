@@ -32,7 +32,7 @@ This repo is the Khimbo Noobowl cafe website: one **Laravel Rust** app (Laravel'
 ## Before every push
 1. `cargo fmt` and `cargo clippy --all-targets -- -D warnings` are clean.
 2. `cargo test` passes. Add tests for every rule the task lists.
-3. `npm run check` (or `types:check`, whichever the app has) and `npm run build` pass.
+3. `npm run types:check` and `npm run build` pass (also `npm run check` for front-end lint and format).
 4. Review your own diff against `docs/REVIEW.md` and fix what fails.
 5. On the home server (Celeron, 3.7 GiB RAM) build with `CARGO_BUILD_JOBS=1`, keep `[profile.dev] debug = 0` in `Cargo.toml`, and prefer `cargo check` and `cargo test` over release builds. CI does the release build.
 
