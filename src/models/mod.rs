@@ -1,7 +1,21 @@
 mod activity_log;
+mod addon;
+mod category;
+mod combo;
+mod combo_item;
+mod dish;
+mod dish_addon;
+mod dish_variant;
 mod setting;
 mod user;
 
 pub use activity_log::ActivityLog;
+pub use addon::Addon;
+pub use category::Category;
+pub use combo::Combo;
+pub use combo_item::ComboItem;
+pub use dish::Dish;
+pub use dish_addon::DishAddon;
+pub use dish_variant::DishVariant;
 pub use setting::Setting;
 pub use user::{Role, User, UserFactory};
