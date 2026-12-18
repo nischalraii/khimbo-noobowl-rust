@@ -1,11 +1,41 @@
+use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{dev_kit, welcome};
+use crate::http::handlers::{admin, dev_kit, kitchen, staff, welcome};
+use crate::http::middleware::require_role;
+use crate::models::Role;
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
     route.get("/dev/kit", dev_kit::show);
     route.post("/dev/kit/broadcast", dev_kit::broadcast);
+
+    route.get("/staff/login", staff::auth::show_login);
+    route.post("/staff/login", staff::auth::login);
+    route
+        .post("/staff/logout", staff::auth::logout)
+        .middleware(Authenticate);
+
+    route
+        .prefix("/staff")
+        .middleware((Authenticate, require_role(Role::Front)))
+        .group(|route| {
+            route.get("/live", staff::live::show);
+        });
+
+    route
+        .prefix("/kitchen")
+        .middleware((Authenticate, require_role(Role::Kitchen)))
+        .group(|route| {
+            route.get("/", kitchen::show);
+        });
+
+    route
+        .prefix("/admin")
+        .middleware((Authenticate, require_role(Role::Admin)))
+        .group(|route| {
+            route.get("/", admin::show);
+        });
 
     route.fallback(async || laravel::abort(404));
 }

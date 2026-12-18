@@ -30,3 +30,13 @@ pub struct ReverbPublic {
     #[env("REVERB_SCHEME", default = "http")]
     pub scheme: String,
 }
+
+/// Initial owner credentials for the default seeder. Optional at boot so the
+/// app runs without them; the seeder fails clearly if either is missing.
+#[derive(Debug, Clone, Section)]
+pub struct SeedAdmin {
+    #[env("SEED_ADMIN_USERNAME")]
+    pub username: Option<String>,
+    #[env("SEED_ADMIN_PASSWORD")]
+    pub password: Option<String>,
+}
