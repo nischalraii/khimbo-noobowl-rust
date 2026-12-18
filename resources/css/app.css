@@ -6,9 +6,49 @@
 @source not '../../storage';
 @source not '../../target';
 
+@font-face {
+    font-family: 'Grandstander';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/grandstander-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/patrick-hand-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Lexend';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/lexend-latin.woff2') format('woff2');
+}
+
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+        'Lexend', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Grandstander', cursive;
+    --font-hand: 'Patrick Hand', cursive;
+
+    --color-orange: #f48f27;
+    --color-orange-edge: #c2600a;
+    --color-blue: #466695;
+    --color-blue-edge: #2f4a72;
+    --color-ink: #16202f;
+    --color-cream: #fff7ee;
+    --color-chalkboard: #1f2f4b;
+    --color-wood: #8a5a35;
+    --color-card-border: #e8dccd;
+    --color-input-border: #c9d3e3;
+    --color-success: #2f8f5b;
+    --color-danger: #b42318;
+    --color-chart-cash: #d9731a;
+    --color-chart-qr: #3567b0;
 }
