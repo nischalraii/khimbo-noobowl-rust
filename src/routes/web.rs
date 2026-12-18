@@ -35,6 +35,8 @@ pub fn routes(route: &mut Router) {
         .middleware((Authenticate, require_role(Role::Admin)))
         .group(|route| {
             route.get("/", admin::show);
+            route.get("/settings", admin::settings::show);
+            route.post("/settings", admin::settings::update);
         });
 
     route.fallback(async || laravel::abort(404));
