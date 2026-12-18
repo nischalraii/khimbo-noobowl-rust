@@ -61,13 +61,14 @@ jobs:
         if: steps.app.outputs.exists == 'true'
         run: cargo clippy --all-targets -- -D warnings
 
+      # src/testing.rs forces SQLite, so this needs no database settings.
+      # The PostgreSQL .env below checks that a developer's .env can't redirect the tests.
       - name: Tests (SQLite)
         if: steps.app.outputs.exists == 'true'
-        env:
-          APP_ENV: testing
-          DB_CONNECTION: sqlite
-          DATABASE_URL: "sqlite://storage/app/test.sqlite?mode=rwc"
-        run: cargo test --all-targets
+        run: |
+          printf 'DB_CONNECTION=postgres\nDATABASE_URL=postgres://nobody:nothing@127.0.0.1:5432/not_a_db\n' > .env
+          cargo test --all-targets
+          rm .env
 
       - name: Release build
         if: steps.app.outputs.exists == 'true'

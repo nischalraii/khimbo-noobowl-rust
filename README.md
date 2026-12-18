@@ -24,7 +24,7 @@ Dev and production use PostgreSQL (`database-postgres`); tests use SQLite (`data
 ```bash
 cargo fmt                                   # format Rust
 cargo clippy --all-targets -- -D warnings   # lint Rust
-cargo test                                  # tests (SQLite, see CI env)
+cargo test                                  # tests (always SQLite, see src/testing.rs)
 npm run types:check                         # TypeScript type check
 npm run check                               # front-end lint and format check
 npm run build                               # build front-end assets
@@ -33,7 +33,7 @@ laravel db:seed                             # seed the database
 laravel route:list                          # list routes
 ```
 
-In CI, `cargo test` runs with `APP_ENV=testing`, `DB_CONNECTION=sqlite` and `DATABASE_URL=sqlite://storage/app/test.sqlite?mode=rwc`. Release builds (`cargo build --release` after `npm run build`) produce `target/release/khimbo`; the binary also runs `migrate --force`, `queue:work`, `schedule:run` and `reverb:start`.
+`cargo test` always uses SQLite at `storage/app/testing.sqlite` (plus numbered copies per test thread), whatever `.env` says: `src/testing.rs` overrides `DB_CONNECTION` and `DATABASE_URL`, so your PostgreSQL `.env` is never touched by tests. Release builds (`cargo build --release` after `npm run build`) produce `target/release/khimbo`; the binary also runs `migrate --force`, `queue:work`, `schedule:run` and `reverb:start`.
 
 ## Where things are
 
