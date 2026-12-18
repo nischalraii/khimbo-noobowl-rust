@@ -163,3 +163,25 @@ async fn the_default_seeder_creates_the_admin_from_the_environment(_app: Applica
 async fn staff_sessions_expire_after_twelve_hours(app: Application) {
     assert_eq!(app.config().session.lifetime, 12.hours());
 }
+
+#[laravel::test]
+async fn inertia_shares_the_signed_in_staff_name_and_role(app: Application) -> laravel::Result<()> {
+    let admin = staff_user("shared-admin", Role::Admin, true).await?;
+
+    app.get("/admin")
+        .acting_as(&admin)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Admin/Home")
+        .equals("auth.user.name", "Test Staff")
+        .equals("auth.user.role", "admin");
+
+    app.get("/staff/login")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .equals("auth.user", json!(null));
+
+    Ok(())
+}
