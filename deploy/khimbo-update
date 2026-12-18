@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Deploy the newest GitHub release of khimbo-noobowl-rust on archius. Run by hand: sudo khimbo-update
+#   - does nothing if the newest release is already live
+#   - downloads it, checks the sha256, unpacks to /srv/khimbo/releases/<tag>, links .env and storage
+#   - runs migrations as khimbo, switches /srv/khimbo/current, restarts the app
+#   - checks /up and switches back to the old release if the new one is not healthy
+#   - keeps the newest 5 releases
+set -euo pipefail
+
+APP_ROOT=/srv/khimbo
+APP_USER=khimbo
+REPO=nischalraii/khimbo-noobowl-rust
+HEALTH_URL=http://127.0.0.1:8010/up
+ASSET=khimbo-linux-x86_64.tar.gz
+KEEP_RELEASES=5
+SERVICES=(khimbo-web khimbo-queue khimbo-reverb)
+
+RELEASES_DIR="$APP_ROOT/releases"
+SHARED_DIR="$APP_ROOT/shared"
+CURRENT_LINK="$APP_ROOT/current"
+
+say() { printf '==> %s\n' "$*"; }
+die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+
+[[ $EUID -eq 0 ]] || die "run it with sudo: sudo khimbo-update"
+[[ -d "$RELEASES_DIR" ]] || die "missing $RELEASES_DIR"
+[[ -d "$SHARED_DIR/storage" ]] || die "missing $SHARED_DIR/storage"
+[[ -s "$SHARED_DIR/.env" ]] || die "missing $SHARED_DIR/.env"
+
+# Restart the app units that are installed and enabled (only khimbo-web for now).
+restart_app() {
+    local service
+    for service in "${SERVICES[@]}"; do
+        if systemctl is-enabled --quiet "$service" 2>/dev/null; then
+            systemctl restart "$service"
+        fi
+    done
+}
+
+healthy() {
+    for _ in $(seq 1 20); do
+        if curl -fs -o /dev/null --max-time 3 "$HEALTH_URL"; then
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
+switch_to() {
+    ln -sfn "$1" "$CURRENT_LINK.new"
+    mv -T "$CURRENT_LINK.new" "$CURRENT_LINK"
+}
+
+say "Asking GitHub for the newest release"
+tag="$(curl -fsSL --max-time 30 -H 'Accept: application/vnd.github+json' \
+    "https://api.github.com/repos/$REPO/releases?per_page=1" \
+    | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' | head -n 1 | sed -E 's/.*"([^"]+)"$/\1/')"
+[[ "$tag" =~ ^[A-Za-z0-9._-]+$ ]] || die "could not read the newest release tag"
+
+old_dir=""
+[[ -L "$CURRENT_LINK" ]] && old_dir="$(readlink -f "$CURRENT_LINK")"
+new_dir="$RELEASES_DIR/$tag"
+
+if [[ "$old_dir" == "$new_dir" ]]; then
+    say "Already up to date: $tag is live"
+    exit 0
+fi
+say "Live: ${old_dir##*/}   Newest: $tag"
+
+work="$(mktemp -d)"
+keep_new=0
+cleanup() {
+    rm -rf -- "$work"
+    if [[ $keep_new -eq 0 && -d "$new_dir" && "$new_dir" != "$old_dir" ]]; then
+        rm -rf -- "$new_dir"
+    fi
+}
+trap cleanup EXIT
+
+say "Downloading"
+url="https://github.com/$REPO/releases/download/$tag"
+curl -fL --progress-bar --max-time 600 -o "$work/$ASSET" "$url/$ASSET"
+curl -fsSL --max-time 30 -o "$work/$ASSET.sha256" "$url/$ASSET.sha256"
+(cd "$work" && sha256sum --check --quiet "$ASSET.sha256") || die "sha256 does not match"
+say "sha256 OK"
+
+say "Unpacking to $new_dir"
+rm -rf -- "$new_dir"
+mkdir -p "$new_dir"
+tar -xzf "$work/$ASSET" -C "$new_dir" --strip-components=1
+[[ -x "$new_dir/khimbo" ]] || die "the release has no khimbo binary"
+[[ -d "$new_dir/resources/views" ]] || die "the release has no resources/views"
+ln -sfn "$SHARED_DIR/.env" "$new_dir/.env"
+ln -sfn "$SHARED_DIR/storage" "$new_dir/storage"
+chown -R "$APP_USER:$APP_USER" "$new_dir"
+
+say "Running migrations"
+(cd "$new_dir" && runuser -u "$APP_USER" -- ./khimbo migrate --force)
+
+say "Switching to $tag and restarting"
+switch_to "$new_dir"
+keep_new=1
+restart_app
+
+if ! healthy; then
+    if [[ -n "$old_dir" && -d "$old_dir" ]]; then
+        say "$HEALTH_URL is not answering. Switching back to ${old_dir##*/}"
+        switch_to "$old_dir"
+        restart_app
+        rm -rf -- "$new_dir"
+    fi
+    die "$tag failed its health check (any migrations it ran stay applied). Logs: journalctl -u khimbo-web -n 50"
+fi
+
+# Keep the newest releases; never delete the live one.
+mapfile -t releases < <(find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -nr | cut -d' ' -f2-)
+for ((i = KEEP_RELEASES; i < ${#releases[@]}; i++)); do
+    if [[ "${releases[i]}" != "$new_dir" ]]; then rm -rf -- "${releases[i]}"; fi
+done
+
+say "Done. $tag is live at https://khimbo.nischalrai.name.np"
