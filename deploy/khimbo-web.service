@@ -1,0 +1,19 @@
+[Unit]
+Description=Khimbo Noobowl web server
+Wants=network-online.target postgresql.service
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=khimbo
+Group=khimbo
+WorkingDirectory=/srv/khimbo/current
+EnvironmentFile=/srv/khimbo/shared/.env
+Environment=SERVER_HOST=127.0.0.1
+Environment=SERVER_PORT=8010
+ExecStart=/srv/khimbo/current/khimbo
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Khimbo Noobowl queue worker
+Wants=network-online.target postgresql.service
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=khimbo
+Group=khimbo
+WorkingDirectory=/srv/khimbo/current
+EnvironmentFile=/srv/khimbo/shared/.env
+ExecStart=/srv/khimbo/current/khimbo queue:work
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

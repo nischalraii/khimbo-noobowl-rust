@@ -1,0 +1,19 @@
+[Unit]
+Description=Khimbo Noobowl Reverb WebSocket server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=khimbo
+Group=khimbo
+WorkingDirectory=/srv/khimbo/current
+EnvironmentFile=/srv/khimbo/shared/.env
+Environment=REVERB_SERVER_HOST=127.0.0.1
+Environment=REVERB_SERVER_PORT=8081
+ExecStart=/srv/khimbo/current/khimbo reverb:start
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -14,3 +14,19 @@ pub struct Display {
     #[env("APP_TIMEZONE", default = "Asia/Kathmandu")]
     pub timezone: String,
 }
+
+/// Public Reverb settings handed to the browser at runtime.
+///
+/// CI builds the front-end without the server's `.env`, so these cannot rely on
+/// Vite's build-time `VITE_REVERB_*` values alone. The app key is public.
+#[derive(Debug, Clone, Section)]
+pub struct ReverbPublic {
+    #[env("REVERB_APP_KEY", default = "")]
+    pub key: String,
+    #[env("REVERB_HOST", default = "localhost")]
+    pub host: String,
+    #[env("REVERB_PORT", default = 8081)]
+    pub port: u16,
+    #[env("REVERB_SCHEME", default = "http")]
+    pub scheme: String,
+}
