@@ -77,9 +77,11 @@ jobs:
       - name: Package
         if: steps.app.outputs.exists == 'true'
         run: |
-          mkdir -p dist/khimbo
+          # Same layout as the repo: the app reads public/ and resources/views/ from its base path.
+          mkdir -p dist/khimbo/resources
           cp target/release/khimbo dist/khimbo/
-          cp -r public resources/views dist/khimbo/
+          cp -r public dist/khimbo/
+          cp -r resources/views dist/khimbo/resources/
           tar -C dist -czf khimbo-linux-x86_64.tar.gz khimbo
           sha256sum khimbo-linux-x86_64.tar.gz > khimbo-linux-x86_64.tar.gz.sha256
 
