@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_ROOT="${KHIMBO_APP_ROOT:-/srv/khimbo}"
+RELEASES_DIR="$APP_ROOT/releases"
+SHARED_DIR="$APP_ROOT/shared"
+CURRENT_LINK="$APP_ROOT/current"
+TOKEN_FILE="$SHARED_DIR/github-token"
+REPO="${KHIMBO_GITHUB_REPO:-nischalraii/khimbo-noobowl-rust}"
+ASSET="khimbo-linux-x86_64.tar.gz"
+CHECKSUM_FILE="$ASSET.sha256"
+KEEP_RELEASES=5
+SERVICES=(khimbo-web khimbo-queue khimbo-reverb)
+
+log() {
+    printf '[khimbo-deploy] %s\n' "$*"
+}
+
+fail() {
+    printf '[khimbo-deploy] error: %s\n' "$*" >&2
+    exit 1
+}
+
+restart_service() {
+    local service="$1"
+
+    if [[ "${EUID}" -eq 0 ]]; then
+        systemctl restart "$service"
+    else
+        sudo -n systemctl restart "$service"
+    fi
+}
+
+[[ -r "$TOKEN_FILE" ]] || fail "GitHub token not readable at $TOKEN_FILE"
+[[ -d "$RELEASES_DIR" ]] || fail "Releases directory missing: $RELEASES_DIR"
+[[ -d "$SHARED_DIR/storage" ]] || fail "Shared storage directory missing: $SHARED_DIR/storage"
+[[ -s "$SHARED_DIR/.env" ]] || fail "Shared .env missing: $SHARED_DIR/.env"
+
+token="$(<"$TOKEN_FILE")"
+token="${token//[[:space:]]/}"
+[[ -n "$token" ]] || fail "GitHub token file is empty: $TOKEN_FILE"
+
+api_headers=(
+    -H "Authorization: Bearer $token"
+    -H "Accept: application/vnd.github+json"
+    -H "X-GitHub-Api-Version: 2022-11-28"
+)
+
+log "Checking the newest release of $REPO"
+release_json="$(curl -fsSL "${api_headers[@]}" "https://api.github.com/repos/$REPO/releases?per_page=1")"
+tag="$(printf '%s' "$release_json" | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' | head -n 1 | sed -E 's/.*"([^"]+)"$/\1/')"
+[[ -n "$tag" ]] || fail "Could not read a release tag from the GitHub API"
+[[ "$tag" =~ ^[A-Za-z0-9._-]+$ ]] || fail "Unexpected release tag: $tag"
+
+release_dir="$RELEASES_DIR/$tag"
+[[ ! -e "$release_dir" ]] || fail "Release already exists: $release_dir"
+
+workspace="$(mktemp -d)"
+created_release=0
+cleanup() {
+    rm -rf -- "$workspace"
+    if [[ "$created_release" -eq 1 && -d "$release_dir" ]]; then
+        rm -rf -- "$release_dir"
+    fi
+}
+trap cleanup EXIT
+
+download_url="https://github.com/$REPO/releases/download/$tag"
+
+log "Downloading release $tag"
+curl -fsSL "${api_headers[@]}" -o "$workspace/$ASSET" "$download_url/$ASSET"
+curl -fsSL "${api_headers[@]}" -o "$workspace/$CHECKSUM_FILE" "$download_url/$CHECKSUM_FILE"
+
+log "Verifying sha256"
+(
+    cd "$workspace"
+    sha256sum --check "$CHECKSUM_FILE"
+)
+
+log "Unpacking into $release_dir"
+mkdir -p "$release_dir"
+created_release=1
+tar -xzf "$workspace/$ASSET" -C "$release_dir" --strip-components=1
+[[ -x "$release_dir/khimbo" ]] || fail "Release archive did not contain ./khimbo"
+
+ln -sfn "$SHARED_DIR/storage" "$release_dir/storage"
+ln -sfn "$SHARED_DIR/.env" "$release_dir/.env"
+
+log "Running migrations"
+(
+    cd "$release_dir"
+    ./khimbo migrate --force
+)
+
+log "Switching current to $tag"
+ln -sfn "$release_dir" "$CURRENT_LINK"
+created_release=0
+
+log "Restarting services"
+for service in "${SERVICES[@]}"; do
+    restart_service "$service"
+done
+
+log "Keeping the newest $KEEP_RELEASES releases"
+mapfile -t all_releases < <(
+    find "$RELEASES_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' \
+        | sort -nr \
+        | cut -d' ' -f2-
+)
+for ((i = KEEP_RELEASES; i < ${#all_releases[@]}; i++)); do
+    rm -rf -- "${all_releases[i]}"
+done
+
+log "Deployed $tag"

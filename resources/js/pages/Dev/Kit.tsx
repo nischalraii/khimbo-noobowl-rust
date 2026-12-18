@@ -21,6 +21,7 @@ import {
     Tag,
     VariantAddonPicker,
 } from '../../components/site';
+import { ReverbSmokeTest } from './ReverbSmokeTest';
 import { StaffKitSection } from './StaffKitSection';
 
 const DEMO_PHOTO = `data:image/svg+xml,${encodeURIComponent(
@@ -350,6 +351,7 @@ export default function Kit() {
                     </KitSection>
 
                     <StaffKitSection />
+                    <ReverbSmokeTest />
                 </main>
 
                 <SiteFooter />

@@ -1,0 +1,12 @@
+[Unit]
+Description=Khimbo Noobowl scheduler
+Wants=network-online.target postgresql.service
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=khimbo
+Group=khimbo
+WorkingDirectory=/srv/khimbo/current
+EnvironmentFile=/srv/khimbo/shared/.env
+ExecStart=/srv/khimbo/current/khimbo schedule:run
