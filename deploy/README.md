@@ -145,24 +145,37 @@ Caddy sends `/app/*` to Reverb at `127.0.0.1:8081` and everything else to the ap
 
 ## Deploying
 
-Run as the `khimbo` user so release files and links stay owned by the service user:
+Deploys are automatic. `khimbo-deploy.timer` runs `khimbo-deploy` as `khimbo` every 5 minutes. Each merge to `main`
+makes CI publish a release, so it is live a few minutes after CI goes green.
+
+Install the timer once (after the units and sudoers file above):
 
 ```bash
-sudo -u khimbo /usr/local/bin/khimbo-deploy
+sudo install -m 755 deploy/khimbo-deploy /usr/local/bin/khimbo-deploy
+sudo install -m 644 deploy/khimbo-deploy.service /etc/systemd/system/khimbo-deploy.service
+sudo install -m 644 deploy/khimbo-deploy.timer /etc/systemd/system/khimbo-deploy.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now khimbo-deploy.timer
 ```
 
-The script:
+Watch it with `journalctl -u khimbo-deploy -f`, or deploy right now with `sudo systemctl start khimbo-deploy`.
 
-1. reads the newest release from GitHub using `/srv/khimbo/shared/github-token`;
-2. downloads `khimbo-linux-x86_64.tar.gz` and its `.sha256` and verifies the checksum;
-3. unpacks it into `/srv/khimbo/releases/<tag>`;
-4. links `storage` and `.env` from `/srv/khimbo/shared/`;
+Each run:
+
+1. reads the newest release from GitHub (the repo is public, so `shared/github-token` is optional; it only raises
+   the API rate limit);
+2. stops quietly if that release is already in `releases/`, or if it is the tag in `shared/failed-release`;
+3. downloads `khimbo-linux-x86_64.tar.gz` and its `.sha256` and verifies the checksum;
+4. unpacks it into `/srv/khimbo/releases/<tag>` and links `storage` and `.env` from `/srv/khimbo/shared/`;
 5. runs `./khimbo migrate --force` in the new release;
-6. switches `/srv/khimbo/current` to the new release;
-7. restarts `khimbo-web`, `khimbo-queue` and `khimbo-reverb`;
-8. keeps the newest 5 release directories.
+6. switches `/srv/khimbo/current` to the new release atomically;
+7. restarts whichever of `khimbo-web`, `khimbo-queue` and `khimbo-reverb` are enabled;
+8. checks `http://127.0.0.1:8010/up` for 20 seconds. If it fails, it switches back to the previous release,
+   restarts again, writes the tag to `shared/failed-release` so the timer does not retry it, and exits with an error;
+9. keeps the newest 5 release directories.
 
-If a step before the symlink switch fails, the incomplete release directory is removed and `current` is unchanged.
+If a step before the symlink switch fails, the incomplete release directory is removed, `current` is unchanged and the
+next run tries again. `khimbo` needs write access to `/srv/khimbo`, `releases/` and `shared/`.
 
 ### Reverb smoke test on staging
 
@@ -184,6 +197,10 @@ Point `current` at the previous good release and restart the three services:
 sudo -u khimbo ln -sfn /srv/khimbo/releases/<previous-tag> /srv/khimbo/current
 sudo systemctl restart khimbo-web khimbo-queue khimbo-reverb
 ```
+
+The timer leaves this alone: the newest release still exists in `releases/`, so it is not deployed again. The next
+merge to `main` deploys as usual. To go forward again by hand, delete the newest release directory and run
+`sudo systemctl start khimbo-deploy`.
 
 Migrations are forward-only. Rolling back the code does not undo schema changes; if a release changed the schema in a
 way the old code cannot read, restore the database backup as well.

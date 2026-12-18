@@ -1,0 +1,11 @@
+[Unit]
+Description=Deploy the newest Khimbo Noobowl release from GitHub
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=khimbo
+Group=khimbo
+ExecStart=/usr/local/bin/khimbo-deploy
+# No NoNewPrivileges: the script uses sudo to restart the app units.

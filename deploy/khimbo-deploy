@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Pull-based deploy for archius. Safe to run every few minutes from khimbo-deploy.timer:
+# it does nothing unless GitHub has a release that is not on the server yet.
 set -euo pipefail
 
 APP_ROOT="${KHIMBO_APP_ROOT:-/srv/khimbo}"
@@ -6,7 +8,10 @@ RELEASES_DIR="$APP_ROOT/releases"
 SHARED_DIR="$APP_ROOT/shared"
 CURRENT_LINK="$APP_ROOT/current"
 TOKEN_FILE="$SHARED_DIR/github-token"
+FAILED_FILE="$SHARED_DIR/failed-release"
+LOCK_FILE="$SHARED_DIR/deploy.lock"
 REPO="${KHIMBO_GITHUB_REPO:-nischalraii/khimbo-noobowl-rust}"
+HEALTH_URL="${KHIMBO_HEALTH_URL:-http://127.0.0.1:8010/up}"
 ASSET="khimbo-linux-x86_64.tar.gz"
 CHECKSUM_FILE="$ASSET.sha256"
 KEEP_RELEASES=5
@@ -31,29 +36,69 @@ restart_service() {
     fi
 }
 
-[[ -r "$TOKEN_FILE" ]] || fail "GitHub token not readable at $TOKEN_FILE"
+# Restart only the units that are installed and enabled, so a server without Reverb or the queue still deploys.
+restart_services() {
+    local service
+    for service in "${SERVICES[@]}"; do
+        if systemctl is-enabled --quiet "$service" 2>/dev/null; then
+            log "Restarting $service"
+            restart_service "$service"
+        fi
+    done
+}
+
+healthy() {
+    for _ in $(seq 1 20); do
+        if curl -fs -o /dev/null --max-time 3 "$HEALTH_URL"; then
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
 [[ -d "$RELEASES_DIR" ]] || fail "Releases directory missing: $RELEASES_DIR"
 [[ -d "$SHARED_DIR/storage" ]] || fail "Shared storage directory missing: $SHARED_DIR/storage"
 [[ -s "$SHARED_DIR/.env" ]] || fail "Shared .env missing: $SHARED_DIR/.env"
 
-token="$(<"$TOKEN_FILE")"
-token="${token//[[:space:]]/}"
-[[ -n "$token" ]] || fail "GitHub token file is empty: $TOKEN_FILE"
+# One deploy at a time (the timer and a manual run could overlap).
+exec 9>"$LOCK_FILE"
+flock -n 9 || { log "Another deploy is running, skipping"; exit 0; }
 
 api_headers=(
-    -H "Authorization: Bearer $token"
     -H "Accept: application/vnd.github+json"
     -H "X-GitHub-Api-Version: 2022-11-28"
 )
+# The repository is public, so the token is optional. It raises the API limit from 60 to 5000 requests an hour.
+if [[ -r "$TOKEN_FILE" ]]; then
+    token="$(<"$TOKEN_FILE")"
+    token="${token//[[:space:]]/}"
+    if [[ -n "$token" ]]; then
+        api_headers+=(-H "Authorization: Bearer $token")
+    fi
+fi
 
-log "Checking the newest release of $REPO"
-release_json="$(curl -fsSL "${api_headers[@]}" "https://api.github.com/repos/$REPO/releases?per_page=1")"
+release_json="$(curl -fsSL --max-time 30 "${api_headers[@]}" "https://api.github.com/repos/$REPO/releases?per_page=1")"
 tag="$(printf '%s' "$release_json" | grep -oE '"tag_name"[[:space:]]*:[[:space:]]*"[^"]+"' | head -n 1 | sed -E 's/.*"([^"]+)"$/\1/')"
 [[ -n "$tag" ]] || fail "Could not read a release tag from the GitHub API"
 [[ "$tag" =~ ^[A-Za-z0-9._-]+$ ]] || fail "Unexpected release tag: $tag"
 
 release_dir="$RELEASES_DIR/$tag"
-[[ ! -e "$release_dir" ]] || fail "Release already exists: $release_dir"
+current_dir=""
+if [[ -L "$CURRENT_LINK" ]]; then
+    current_dir="$(readlink -f "$CURRENT_LINK")"
+fi
+
+# Already on the server (live, or kept after a manual rollback): nothing to do.
+if [[ -e "$release_dir" ]]; then
+    exit 0
+fi
+# Failed its health check before: wait for the next release instead of retrying every run.
+if [[ -f "$FAILED_FILE" && "$(<"$FAILED_FILE")" == "$tag" ]]; then
+    exit 0
+fi
+
+log "New release $tag (current: ${current_dir##*/})"
 
 workspace="$(mktemp -d)"
 created_release=0
@@ -67,14 +112,15 @@ trap cleanup EXIT
 
 download_url="https://github.com/$REPO/releases/download/$tag"
 
-log "Downloading release $tag"
-curl -fsSL "${api_headers[@]}" -o "$workspace/$ASSET" "$download_url/$ASSET"
-curl -fsSL "${api_headers[@]}" -o "$workspace/$CHECKSUM_FILE" "$download_url/$CHECKSUM_FILE"
+# The release can show up a few seconds before its files finish uploading; a failed download is retried next run.
+log "Downloading"
+curl -fsSL --max-time 300 -o "$workspace/$ASSET" "$download_url/$ASSET"
+curl -fsSL --max-time 30 -o "$workspace/$CHECKSUM_FILE" "$download_url/$CHECKSUM_FILE"
 
 log "Verifying sha256"
 (
     cd "$workspace"
-    sha256sum --check "$CHECKSUM_FILE"
+    sha256sum --check --quiet "$CHECKSUM_FILE"
 )
 
 log "Unpacking into $release_dir"
@@ -82,6 +128,7 @@ mkdir -p "$release_dir"
 created_release=1
 tar -xzf "$workspace/$ASSET" -C "$release_dir" --strip-components=1
 [[ -x "$release_dir/khimbo" ]] || fail "Release archive did not contain ./khimbo"
+[[ -d "$release_dir/resources/views" ]] || fail "Release archive did not contain resources/views"
 
 ln -sfn "$SHARED_DIR/storage" "$release_dir/storage"
 ln -sfn "$SHARED_DIR/.env" "$release_dir/.env"
@@ -92,14 +139,29 @@ log "Running migrations"
     ./khimbo migrate --force
 )
 
-log "Switching current to $tag"
-ln -sfn "$release_dir" "$CURRENT_LINK"
-created_release=0
+# Swap the link atomically: build it next to current, then rename over it.
+switch_to() {
+    ln -sfn "$1" "$CURRENT_LINK.new"
+    mv -T "$CURRENT_LINK.new" "$CURRENT_LINK"
+}
 
-log "Restarting services"
-for service in "${SERVICES[@]}"; do
-    restart_service "$service"
-done
+log "Switching current to $tag"
+switch_to "$release_dir"
+created_release=0
+restart_services
+
+if ! healthy; then
+    printf '%s\n' "$tag" > "$FAILED_FILE"
+    if [[ -n "$current_dir" && -d "$current_dir" ]]; then
+        log "Health check failed at $HEALTH_URL, rolling back to ${current_dir##*/}"
+        switch_to "$current_dir"
+        restart_services
+        rm -rf -- "$release_dir"
+        healthy || fail "Rolled back, but ${current_dir##*/} is not healthy either"
+    fi
+    fail "Release $tag failed its health check (migrations, if any, stay applied)"
+fi
+rm -f -- "$FAILED_FILE"
 
 log "Keeping the newest $KEEP_RELEASES releases"
 mapfile -t all_releases < <(
@@ -108,7 +170,9 @@ mapfile -t all_releases < <(
         | cut -d' ' -f2-
 )
 for ((i = KEEP_RELEASES; i < ${#all_releases[@]}; i++)); do
-    rm -rf -- "${all_releases[i]}"
+    if [[ "${all_releases[i]}" != "$release_dir" ]]; then
+        rm -rf -- "${all_releases[i]}"
+    fi
 done
 
 log "Deployed $tag"
