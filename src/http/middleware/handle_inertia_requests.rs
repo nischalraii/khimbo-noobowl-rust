@@ -3,6 +3,7 @@ use laravel::prelude::*;
 
 use crate::config::services::ReverbPublic;
 use crate::models::User;
+use crate::services::{Hours, Settings};
 
 pub struct HandleInertiaRequests;
 
@@ -17,10 +18,14 @@ impl inertia::Middleware for HandleInertiaRequests {
                 "role": user.role,
             })
         });
+        let cafe = Settings::cafe_payload().await?;
+        let open_now = Hours::is_open_now().await?;
 
         Ok(props! {
             name => config.app.name.clone(),
             auth => serde_json::json!({ "user": staff }),
+            cafe => cafe,
+            open_now => open_now,
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
             reverb => serde_json::json!({
                 "key": reverb.key,

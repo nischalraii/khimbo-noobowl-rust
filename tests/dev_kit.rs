@@ -7,7 +7,7 @@ const TEST_DATABASE_URL: &str = concat!(
 );
 
 #[tokio::test]
-async fn the_dev_kit_returns_404_in_production() {
+async fn the_dev_kit_returns_404_in_production() -> laravel::Result<()> {
     let app = app::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_envs([
@@ -30,5 +30,8 @@ async fn the_dev_kit_returns_404_in_production() {
         ])
         .create();
 
+    app.scope(laravel::db::migrate).await?;
     app.get("/dev/kit").await.assert_not_found();
+
+    Ok(())
 }
