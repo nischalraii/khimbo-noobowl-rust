@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Receipt and feedback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7EE}
+a{color:#16202F}a:hover{color:#466695}
+.w{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.G{font-family:Grandstander,cursive}.P{font-family:'Patrick Hand',cursive}
+.bp,.bs,.bd{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font:900 18px Grandstander,cursive;text-decoration:none;cursor:pointer;box-sizing:border-box;color:#16202F}
+.bp{background:#F48F27;border:0;border-bottom:6px solid #C2600A}
+.bs{background:#fff;border:3px solid #16202F;font-weight:700}
+.bd{background:#16202F;color:#fff;border:0;border-bottom:6px solid #0B1220}
+.card{background:#fff;border:3px solid #16202F;border-radius:20px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid #16202F;background:#fff;font:700 16px Grandstander,cursive;color:#16202F;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.in{width:100%;min-height:54px;border:3px solid #16202F;border-radius:14px;padding:0 16px;font:500 17px Grandstander,cursive;color:#16202F;background:#fff;box-sizing:border-box}
+.lbl{display:block;margin-bottom:8px;font:700 16px Grandstander,cursive}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:700 12px Grandstander,cursive;letter-spacing:.5px}
+.rc{border-collapse:separate;border-spacing:0;overflow:clip}
+.rc th{font-size:13px;color:#4A5568;padding:6px 0;border-bottom:1px solid #D5DCE7}
+.rc td{padding:7px 0;vertical-align:top}
+.rc tfoot td{padding-top:6px}
+.rc tfoot tr:first-child td{border-top:2px dashed #9AA9C2;padding-top:10px}
+
+</style>
+</helmet>
+<div class="G" style="color: #16202F; background: #FFF7EE; font-weight: 500; min-height: 100%">
+<div aria-hidden="true" style="height: 40px; background: repeating-linear-gradient(90deg, #466695 0 60px, #fff 60px 120px)"></div>
+<svg viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 24px; margin-top: -1px"><path d="M0 0H1440C1440 13 1410 24 1380 24S1320 13 1320 0C1320 13 1290 24 1260 24S1200 13 1200 0C1200 13 1170 24 1140 24S1080 13 1080 0C1080 13 1050 24 1020 24S960 13 960 0C960 13 930 24 900 24S840 13 840 0C840 13 810 24 780 24S720 13 720 0C720 13 690 24 660 24S600 13 600 0C600 13 570 24 540 24S480 13 480 0C480 13 450 24 420 24S360 13 360 0C360 13 330 24 300 24S240 13 240 0C240 13 210 24 180 24S120 13 120 0C120 13 90 24 60 24S0 13 0 0Z" fill="#466695"/></svg>
+<header class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 6px">
+  <a href="SiteHome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #16202F; color: #FFF7EE; padding: 8px 18px 8px 8px; border-radius: 16px; border-bottom: 6px solid #0B1220">
+    <span data-picture-slot="contain" style="width: 42px; height: 42px; border-radius: 12px; background: #FFF7EE; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #466695">Logo</span>
+    <span style="font-size: 22px; font-weight: 900">Khimbo Noobowl</span>
+  </a>
+  <nav aria-label="Main" style="display: flex; align-items: center; gap: 4px; font-size: 19px; font-weight: 700">
+    <a href="SiteHome.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Home</a>
+    <a href="SiteMenu.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Menu</a>
+    <a href="SiteGallery.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Gallery</a>
+    <a href="SiteCheckout.dc.html" aria-label="Your order, 3 items" style="display: inline-flex; align-items: center; gap: 10px; margin-left: 8px; padding: 10px 18px; text-decoration: none; background: #F48F27; border-radius: 14px; border-bottom: 5px solid #C2600A; font-weight: 900"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Order<span style="background: #16202F; color: #fff; border-radius: 999px; min-width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px">3</span></a>
+  </nav>
+</header>
+<section class="w" style="padding-top: 32px; display: flex; gap: 40px; align-items: flex-start; justify-content: center">
+  <div style="flex: 0 0 460px">
+    <div style="background: #fff; border-left: 3px solid #16202F; border-right: 3px solid #16202F; padding: 30px 30px 26px; position: relative">
+      <div aria-hidden="true" style="position: absolute; left: -3px; right: -3px; top: -14px; height: 16px; background: radial-gradient(circle at 10px 0, #FFF7EE 9px, #fff 10px) repeat-x; background-size: 20px 16px"></div>
+      <div style="text-align: center">
+        <span data-picture-slot="contain" style="width: 64px; height: 64px; margin: 0 auto; border-radius: 16px; background: #FFE2C2; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #8A3D00">Logo</span>
+        <h1 style="margin: 10px 0 0; font-size: 28px; font-weight: 900">Khimbo Noobowl</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #4A5568">[Street address, area, city]<br>PAN: [PAN number] · +977 974-3261091</p>
+      </div>
+      <div style="margin-top: 18px; padding: 12px 0; border-top: 2px dashed #9AA9C2; border-bottom: 2px dashed #9AA9C2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 15px">
+        <span>Order <b>#B12</b></span><span style="text-align: right">Table 4 · dine-in</span>
+        <span>18 Dec 2026</span><span style="text-align: right">2:42 PM</span>
+      </div>
+      <table class="rc" style="width: 100%; margin-top: 10px; font-size: 15px">
+        <thead><tr><th scope="col" style="width: 12%; text-align: left">Qty</th><th scope="col" style="width: 63%; text-align: left">Item</th><th scope="col" style="width: 25%; text-align: right">Rs</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>Momo · Buff</td><td style="text-align: right">360</td></tr>
+          <tr><td>1</td><td>Laphing · Mix<br><span style="color: #4A5568; font-size: 13px">+ Jhol</span></td><td style="text-align: right">100</td></tr>
+          <tr><td>1</td><td>Kothey Momo · Chicken</td><td style="text-align: right">250</td></tr>
+          <tr><td>2</td><td>Tea · Milk</td><td style="text-align: right">80</td></tr>
+          <tr><td>1</td><td>Iced Tea · Peach</td><td style="text-align: right">150</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td><br></td><td>Subtotal</td><td style="text-align: right">940</td></tr>
+          <tr><td><br></td><td>Sunday 10% off</td><td style="text-align: right">− 94</td></tr>
+          <tr><td><br></td><td>Stamp card: free tea</td><td style="text-align: right">− 40</td></tr>
+          <tr><td><br></td><td style="font-size: 20px; font-weight: 900">Total</td><td style="text-align: right; font-size: 20px; font-weight: 900">806</td></tr>
+        </tfoot>
+      </table>
+      <div style="margin-top: 12px; padding-top: 12px; border-top: 2px dashed #9AA9C2; font-size: 15px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; justify-content: space-between"><span>Paid · Cash</span><span>Rs 500</span></div>
+        <div style="display: flex; justify-content: space-between"><span>Paid · Fonepay QR</span><span>Rs 306</span></div>
+        <div style="display: flex; justify-content: space-between; color: #4A5568"><span>Served by</span><span>Sita</span></div>
+      </div>
+      <p class="P" style="margin: 16px 0 0; text-align: center; font-size: 24px; color: #466695">Slurp. Smile. Repeat.</p>
+      <div aria-hidden="true" style="position: absolute; left: -3px; right: -3px; bottom: -14px; height: 16px; background: radial-gradient(circle at 10px 16px, #FFF7EE 9px, #fff 10px) repeat-x; background-size: 20px 16px"></div>
+    </div>
+    <div style="display: flex; gap: 12px; margin-top: 34px"><a class="bd" href="#" style="flex: 1 1 0">Download PDF</a><a class="bs" href="#" style="flex: 1 1 0">Save as image</a></div>
+  </div>
+
+  <div style="flex: 0 1 520px; display: flex; flex-direction: column; gap: 24px">
+    <div class="card" style="padding: 30px">
+      <p class="P" style="margin: 0; font-size: 26px; color: #466695">Psst, how was it?</p>
+      <h2 style="margin: 2px 0 0; font-size: 34px; font-weight: 900">Tell the kitchen</h2>
+      <p style="margin: 6px 0 0; font-size: 15px; color: #4A5568">Only the owner reads this. It's never posted publicly.</p>
+      <fieldset style="border: 0; padding: 0; margin: 18px 0 0">
+        <legend style="font-weight: 900; padding: 0; margin-bottom: 8px">Your rating</legend>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+            <button onClick="{{ s.pick }}" aria-label="{{ s.label }}" aria-pressed="{{ s.pressed }}" style="width: 56px; height: 56px; border-radius: 14px; border: 3px solid #16202F; background: {{ s.bg }}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="{{ s.fill }}" stroke="#16202F" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg></button>
+          </sc-for>
+        </div>
+        <p class="P" style="margin: 8px 0 0; font-size: 22px; color: #8A3D00">{{ mood }}</p>
+      </fieldset>
+      <label class="lbl" for="cm" style="margin-top: 14px">Anything to add? <span style="font-weight: 500; color: #4A5568">optional</span></label>
+      <textarea id="cm" class="in" rows="4" placeholder="The laphing was perfect, more achar next time!" style="padding: 14px 16px; min-height: 120px; resize: vertical"></textarea>
+      <a class="bp" href="#" style="width: 100%; margin-top: 16px">Send feedback</a>
+    </div>
+    <div class="card" style="padding: 26px; display: flex; gap: 16px; align-items: center; background: #E6F4EC; border-color: #1E6B43">
+      <span style="flex: 0 0 56px; height: 56px; border-radius: 50%; background: #2F8F5B; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <div><p style="margin: 0; font-size: 20px; font-weight: 900">Thanks! The kitchen got your note.</p><p style="margin: 2px 0 0; font-size: 15px">Shown after sending. One feedback per receipt.</p></div>
+    </div>
+  </div>
+</section>
+<footer style="background: #466695; color: #fff; padding: 40px 0; margin-top: 80px">
+  <div class="w" style="display: flex; justify-content: space-between; align-items: center; gap: 20px">
+    <div><p style="margin: 0; font-size: 32px; font-weight: 900">Slurp. Smile. Repeat.</p><p style="margin: 6px 0 0; font-size: 15px; color: #E4EAF3">Open every day, 11 AM – 8 PM · +977 974-3261091 · khimbonoobowl@gmail.com</p></div>
+    <div style="display: flex; gap: 12px; font-weight: 700">
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">Instagram</a>
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">TikTok</a>
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">Facebook</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: 4 }; }
+  renderVals() {
+    const moods = ['', 'Oh no, we\'ll do better.', 'Hmm, not our best.', 'Thanks, noted!', 'Yum! Glad you liked it.', 'Slurp-tastic!'];
+    const stars = [1, 2, 3, 4, 5].map((n) => {
+      const on = n <= this.state.r;
+      return { label: n + ' star' + (n > 1 ? 's' : ''), pressed: n === this.state.r ? 'true' : 'false', bg: on ? '#FFE2C2' : '#fff', fill: on ? '#F48F27' : 'none', pick: () => this.setState({ r: n }) };
+    });
+    return { stars, mood: moods[this.state.r] };
+  }
+}
+
+</script>
+</body>
+</html>

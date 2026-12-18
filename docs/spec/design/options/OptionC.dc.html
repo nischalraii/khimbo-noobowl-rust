@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Option C: Night counter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E1626}
+a{color:#F48F27}a:hover{color:#FFC48A}
+.w{max-width:1240px;margin:0 auto;padding:0 28px;box-sizing:border-box}
+.A{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400}
+.tk{position:relative;background:#F7F3EC;color:#0E1626;border-radius:6px;padding:22px 22px 20px}
+.sep{position:relative;margin:26px -22px 0;border-top:2px dashed #B8C2D3}
+.sep:before,.sep:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#142036}
+.sep:before{left:-11px}.sep:after{right:-11px}
+@media (max-width:820px){.g2,.g3{grid-template-columns:1fr !important}.mega{font-size:96px !important}}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Mono', monospace; color: #E8EDF5; background: #0E1626">
+
+<div style="background: #F48F27; color: #0E1626; font-size: 14px; font-weight: 700; padding: 9px 0">
+  <div class="w" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span>● KITCHEN OPEN · 11:00 – 20:00</span><span>TAKEAWAY ONLINE: ON</span><span>SUN = 10% OFF</span></div>
+</div>
+
+<header class="w" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #2A3A57; flex-wrap: wrap">
+  <a href="#" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #E8EDF5">
+    <span data-picture-slot="contain" style="width: 50px; height: 50px; border: 1px dashed #5E7398; display: flex; align-items: center; justify-content: center; font-size: 11px">LOGO</span>
+    <span class="A" style="font-size: 28px; letter-spacing: 1px">Khimbo Noobowl</span>
+  </a>
+  <nav aria-label="Main" style="display: flex; gap: 4px; flex-wrap: wrap; font-size: 15px; font-weight: 600">
+    <a href="#" style="color: #0E1626; background: #E8EDF5; padding: 12px 16px; text-decoration: none">[HOME]</a>
+    <a href="#" style="color: #E8EDF5; padding: 12px 16px; text-decoration: none">MENU</a>
+    <a href="#" style="color: #E8EDF5; padding: 12px 16px; text-decoration: none">ORDER</a>
+    <a href="#" style="color: #E8EDF5; padding: 12px 16px; text-decoration: none">GALLERY</a>
+  </nav>
+</header>
+
+<section class="w" style="padding-top: 56px; padding-bottom: 80px">
+  <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: end">
+    <div>
+      <p style="margin: 0; color: #8FA3C4; font-size: 15px">// slide 01 of 03</p>
+      <h1 class="A mega" style="margin: 14px 0 0; font-size: 128px; line-height: .88; letter-spacing: 1px">Hot bowls<br><span style="color: #F48F27">till</span> 8 PM<span style="color: #F48F27">.</span></h1>
+      <p style="margin: 28px 0 0; font-size: 17px; line-height: 1.7; max-width: 480px; color: #C8D2E3">Momo, thukpa, noodles and laphing until 8 PM. Order online, grab a ticket number, pick it up hot.</p>
+      <div style="display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap">
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; background: #F48F27; color: #0E1626; font-weight: 700; font-size: 17px; text-decoration: none">&gt; ORDER TAKEAWAY</a>
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border: 1px solid #E8EDF5; color: #E8EDF5; font-weight: 600; font-size: 17px; text-decoration: none">VIEW MENU</a>
+      </div>
+    </div>
+    <div style="position: relative">
+      <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #1A2740; border: 1px solid #2A3A57; display: flex; align-items: center; justify-content: center; color: #8FA3C4">Hero slide photo</div>
+      <div style="position: absolute; left: -24px; bottom: 28px; background: #466695; color: #fff; padding: 14px 18px; font-size: 14px; line-height: 1.5; box-shadow: 0 12px 30px rgba(0,0,0,.4)">NEW&nbsp;&nbsp;Khimbo Noods &amp; Balls<br><span class="A" style="font-size: 34px">Rs 290</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background: #142036; border-top: 1px solid #2A3A57; border-bottom: 1px solid #2A3A57; padding: 72px 0">
+  <div class="w">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+      <h2 class="A" style="margin: 0; font-size: 72px; line-height: .9">Now serving</h2>
+      <a href="#" style="font-weight: 600; font-size: 16px; padding: 10px 0">FULL MENU →</a>
+    </div>
+    <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px">
+      <article class="tk">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #4A5876"><span>TICKET 01</span><span>NEW</span></div>
+        <h3 class="A" style="margin: 10px 0 0; font-size: 38px; line-height: 1">Khimbo Noods &amp; Balls</h3>
+        <div class="sep"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px"><span class="A" style="font-size: 36px; color: #B4560A">Rs 290</span><a href="#" style="background: #0E1626; color: #F7F3EC; padding: 12px 16px; font-weight: 700; text-decoration: none">+ ADD</a></div>
+      </article>
+      <article class="tk">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #4A5876"><span>TICKET 02</span><span>NEW</span></div>
+        <h3 class="A" style="margin: 10px 0 0; font-size: 38px; line-height: 1">Khimbo Creamy Noodles</h3>
+        <div class="sep"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px"><span class="A" style="font-size: 36px; color: #B4560A">Rs 220</span><span style="font-size: 13px; font-weight: 600">+CHICKEN 40</span><a href="#" style="background: #0E1626; color: #F7F3EC; padding: 12px 16px; font-weight: 700; text-decoration: none">+ ADD</a></div>
+      </article>
+      <article class="tk">
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #4A5876"><span>TICKET 03</span><span>NEW</span></div>
+        <h3 class="A" style="margin: 10px 0 0; font-size: 38px; line-height: 1">Cheesy Ring Sadeko</h3>
+        <div class="sep"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px"><span class="A" style="font-size: 36px; color: #B4560A">Rs 120</span><a href="#" style="background: #0E1626; color: #F7F3EC; padding: 12px 16px; font-weight: 700; text-decoration: none">+ ADD</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="w" style="padding-top: 80px; padding-bottom: 80px">
+  <div class="g2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid #F48F27">
+    <div style="padding: 40px; border-right: 1px solid #F48F27">
+      <p style="margin: 0; color: #F48F27; font-weight: 700">$ offer --active</p>
+      <p class="A" style="margin: 12px 0 0; font-size: 140px; line-height: .85; color: #F48F27">10% off</p>
+    </div>
+    <div style="padding: 40px; display: flex; flex-direction: column; justify-content: center">
+      <h2 class="A" style="margin: 0; font-size: 48px; line-height: 1">Every Sunday. Whole menu.</h2>
+      <p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #C8D2E3">Applied automatically at the table, on table QR orders and on online takeaway. No code, no catch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="w" style="padding-bottom: 80px">
+  <div class="g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+    <div>
+      <h2 class="A" style="margin: 0; font-size: 36px">About</h2>
+      <div data-picture-slot style="margin-top: 16px; width: 100%; aspect-ratio: 4 / 3; background: #1A2740; border: 1px solid #2A3A57; display: flex; align-items: center; justify-content: center; color: #8FA3C4">About photo</div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.75; color: #C8D2E3">[Your story: who runs Khimbo Noobowl, what you cook and why. Two or three sentences.]</p>
+    </div>
+    <div>
+      <h2 class="A" style="margin: 0; font-size: 36px">Hours</h2>
+      <div style="margin-top: 16px; background: #08101D; border: 1px solid #2A3A57; padding: 8px 18px; font-size: 15px">
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44"><span>SUN</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44"><span>MON</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44"><span>TUE</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44"><span>WED</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44"><span>THU</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1E2B44; background: #142036; margin: 0 -18px; padding-left: 18px; padding-right: 18px; font-weight: 700"><span>FRI ◂ TODAY</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 10px 0"><span>SAT</span><span style="color: #F48F27">11:00 – 20:00</span></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="A" style="margin: 0; font-size: 36px">Find us</h2>
+      <div data-picture-slot style="margin-top: 16px; width: 100%; aspect-ratio: 4 / 3; background: #1A2740; border: 1px solid #2A3A57; display: flex; align-items: center; justify-content: center; color: #8FA3C4">Map</div>
+      <p style="margin: 16px 0 0; font-size: 15px; line-height: 1.7">[Street address, area, city]</p>
+      <a href="#" style="display: inline-block; margin-top: 4px; font-weight: 700; padding: 8px 0">GET DIRECTIONS →</a>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid #2A3A57; padding: 48px 0 36px">
+  <div class="w" style="display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap">
+    <p class="A" style="margin: 0; font-size: 64px; line-height: .9">Slurp. Smile.<br><span style="color: #F48F27">Repeat.</span></p>
+    <div style="display: flex; gap: 48px; flex-wrap: wrap; font-size: 15px; line-height: 2">
+      <div><p style="margin: 0; color: #8FA3C4">// call</p><a href="#">+977 974-3261091</a><br><a href="#">khimbonoobowl@gmail.com</a></div>
+      <div><p style="margin: 0; color: #8FA3C4">// follow</p><a href="#">instagram/khimbo.noobowl</a><br><a href="#">tiktok/khimbo.noobowl_</a><br><a href="#">facebook/Khimbo Noobowl_</a></div>
+    </div>
+  </div>
+  <p class="w" style="margin-top: 32px; margin-bottom: 0; font-size: 13px; color: #8FA3C4">© 2026 KHIMBO NOOBOWL · KHIMBONOOBOWL.COM.NP</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2750}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

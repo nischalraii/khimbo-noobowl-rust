@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write   # needed only to publish the release on main
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Plain x86-64: the server CPU (Celeron N3060) has no AVX.
+  RUSTFLAGS: "-C target-cpu=x86-64"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Is the app scaffolded yet?
+        id: app
+        run: |
+          if [ -f Cargo.toml ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "No Cargo.toml yet (before task 00-01): only docs, skipping build."; fi
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.app.outputs.exists == 'true'
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.app.outputs.exists == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.app.outputs.exists == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JS dependencies
+        if: steps.app.outputs.exists == 'true'
+        run: npm ci
+
+      - name: Front-end types and build
+        if: steps.app.outputs.exists == 'true'
+        run: |
+          npm run types:check
+          npm run build
+
+      - name: Format
+        if: steps.app.outputs.exists == 'true'
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        if: steps.app.outputs.exists == 'true'
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests (SQLite)
+        if: steps.app.outputs.exists == 'true'
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DATABASE_URL: "sqlite://storage/app/test.sqlite?mode=rwc"
+        run: cargo test --all-targets
+
+      - name: Release build
+        if: steps.app.outputs.exists == 'true'
+        run: cargo build --release
+
+      - name: Package
+        if: steps.app.outputs.exists == 'true'
+        run: |
+          mkdir -p dist/khimbo
+          cp target/release/khimbo dist/khimbo/
+          cp -r public resources/views dist/khimbo/
+          tar -C dist -czf khimbo-linux-x86_64.tar.gz khimbo
+          sha256sum khimbo-linux-x86_64.tar.gz > khimbo-linux-x86_64.tar.gz.sha256
+
+      - uses: actions/upload-artifact@v4
+        if: steps.app.outputs.exists == 'true'
+        with:
+          name: khimbo-linux-x86_64
+          path: |
+            khimbo-linux-x86_64.tar.gz
+            khimbo-linux-x86_64.tar.gz.sha256
+          retention-days: 14
+
+      # On main only: publish a release that archius pulls (deploy/khimbo-deploy).
+      - name: Publish release
+        if: steps.app.outputs.exists == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
+          gh release create "$tag" khimbo-linux-x86_64.tar.gz khimbo-linux-x86_64.tar.gz.sha256 \
+            --title "$tag" --notes "Automatic build of ${GITHUB_SHA}" --prerelease

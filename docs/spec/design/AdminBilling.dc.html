@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin billing, split and payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;900&amp;family=Lexend:wght@400;500;600;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7EE}
+a{color:#2F4A72}a:hover{color:#16202F}
+.G{font-family:Grandstander,cursive}.P{font-family:'Patrick Hand',cursive}
+.ab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px Lexend,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box;border:0;color:#16202F;white-space:nowrap}
+.pri{background:#F48F27;border-bottom:4px solid #C2600A}.blu{background:#466695;color:#fff;border-bottom:4px solid #2F4A72}
+.sec{background:#fff;border:2px solid #16202F}.gho{background:transparent;color:#2F4A72}
+.dan{background:#B42318;color:#fff;border-bottom:4px solid #7A1A12}.suc{background:#2F8F5B;color:#fff;border-bottom:4px solid #1E6B43}
+.ain{width:100%;min-height:44px;border:2px solid #C9D3E3;border-radius:12px;padding:0 14px;font:400 15px Lexend,sans-serif;color:#16202F;background:#fff;box-sizing:border-box}
+.alb{display:block;margin-bottom:6px;font:600 14px Lexend,sans-serif}
+.acard{background:#fff;border:2px solid #E8DCCD;border-radius:18px;box-sizing:border-box}
+.bdg{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px Lexend,sans-serif;white-space:nowrap}
+.sh{margin:44px 0 16px;font:900 28px Grandstander,cursive;padding-bottom:8px;border-bottom:3px dashed #F2C9A0}
+.sub{margin:22px 0 10px;font:600 13px Lexend,sans-serif;letter-spacing:1px;color:#466695;text-transform:uppercase}
+.note{margin:10px 0 0;font-size:13px;color:#4A5568;line-height:1.5}
+
+</style>
+</helmet>
+<div style="font-family: Lexend, sans-serif; color: #16202F; background: #FFF7EE; padding: 48px 64px 64px">
+<h1 class="G" style="margin: 0; font-size: 60px; font-weight: 900">Billing, split and payment</h1>
+<p class="P" style="margin: 4px 0 0; font-size: 26px; color: #466695">From running bill to receipt QR</p>
+<h2 class="sh">Bill, discount, payment, receipt</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start"><div class="acard" style="padding: 22px; border: 3px solid #16202F">
+<div style="display: flex; justify-content: space-between; align-items: center"><div><span class="G" style="font-size: 34px; font-weight: 900">Bill · Table 4</span><p style="margin: 2px 0 0; font-size: 13px; color: #4A5568">Orders #B12, #B14 · opened 2:00 PM</p></div><button class="ab sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9 2 12l3 3M19 9l3 3-3 3M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M12 2v20"/></svg>Move</button></div>
+<div style="margin-top: 12px"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>2 ×</b> Momo<span style="color: #4A5568"> · Buff</span></span><span style="font-weight: 600">Rs 360</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>1 ×</b> Laphing<span style="color: #4A5568"> · Mix + Jhol</span></span><span style="font-weight: 600">Rs 100</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>1 ×</b> Kothey Momo<span style="color: #4A5568"> · Chicken</span></span><span style="font-weight: 600">Rs 250</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>2 ×</b> Tea<span style="color: #4A5568"> · Milk</span> <span class="bdg" style="background: #FFF3E3; color: #8A3D00">1 free</span></span><span style="font-weight: 600">Rs 80</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>1 ×</b> Iced Tea<span style="color: #4A5568"> · Peach</span></span><span style="font-weight: 600">Rs 150</span></div></div>
+<div style="font-size: 15px; display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>Rs 940</span></div>
+<div style="display: flex; justify-content: space-between; color: #1E6B43"><span>Sunday 10% off (auto, by order time)</span><span>− Rs 94</span></div>
+<div style="display: flex; justify-content: space-between; color: #8A3D00"><span>Free Tea · Milk (stamp card) · by Sita</span><span>− Rs 40 <button class="ab gho" aria-label="Remove discount" style="min-height: 28px; width: 28px; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+<div style="display: flex; justify-content: space-between; color: #2F4A72"><span>Already paid online (Fonepay)</span><span>− Rs 0</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 2px dashed #E8DCCD"><span style="font-size: 18px; font-weight: 600">To collect</span><span class="G" style="font-size: 44px; font-weight: 900">Rs 806</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px"><button class="ab sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>Add discount</button><button class="ab sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>Split bill</button></div>
+<button class="ab pri" style="width: 100%; min-height: 56px; font-size: 17px; margin-top: 8px">Take payment · Rs 806</button>
+</div><div class="acard" style="padding: 22px; border: 3px solid #16202F; box-shadow: 0 14px 30px rgba(22,32,47,.18)">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600">Manual discount</h3>
+<p class="note" style="margin-top: 4px">No approval needed. Logged with your name.</p>
+<p class="alb" style="margin-top: 14px">Apply to</p>
+<div role="group" style="display: flex; background: #F1EEEA; border-radius: 12px; padding: 3px"><button class="ab" style="flex: 1; min-height: 38px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1)">Whole bill</button><button class="ab" style="flex: 1; min-height: 38px; background: transparent">One dish</button></div>
+<p class="alb" style="margin-top: 14px">Type</p>
+<div role="group" style="display: flex; gap: 8px"><button class="ab blu" style="flex: 1">%</button><button class="ab sec" style="flex: 1">Rs amount</button><button class="ab sec" style="flex: 1">Mark free</button></div>
+<label class="alb" for="dv" style="margin-top: 14px">Value</label>
+<div style="display: flex; gap: 8px"><input id="dv" class="ain" value="5" style="width: 100px"><span style="align-self: center; font-size: 14px; color: #4A5568">% off Rs 846 = − Rs 42</span></div>
+<div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap"><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">5%</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">10%</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">Rs 50</span><span class="bdg" style="background: #FFF3E3; color: #8A3D00; padding: 8px 12px">Stamp card: free drink + food</span></div>
+<label class="alb" for="dn" style="margin-top: 14px">Note <span style="font-weight: 400; color: #4A5568">optional</span></label><input id="dn" class="ain" placeholder="e.g. regular customer">
+<p class="note">Applied after the automatic Sunday discount.</p>
+<div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px"><button class="ab sec">Cancel</button><button class="ab pri">Apply</button></div>
+</div><div class="acard" style="padding: 22px; border: 3px solid #16202F">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Take payment</h3><span class="G" style="font-size: 28px; font-weight: 900">Rs 806</span></div>
+<p class="alb" style="margin-top: 14px">Method</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button class="ab sec" style="min-height: 72px; flex-direction: column; gap: 4px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></svg>Cash</button>
+<button class="ab sec" style="min-height: 72px; flex-direction: column; gap: 4px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2"/></svg>Fonepay QR</button>
+<button class="ab" aria-pressed="true" style="min-height: 72px; flex-direction: column; gap: 4px; background: #EEF3FA; border: 3px solid #466695; color: #2F4A72"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>Mixed</button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px">
+<div><label class="alb" for="pc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></svg> Cash</label><div style="display: flex"><span style="display: flex; align-items: center; padding: 0 10px; border: 2px solid #C9D3E3; border-right: 0; border-radius: 12px 0 0 12px; background: #F6F8FB">Rs</span><input id="pc" class="ain" value="500" style="border-radius: 0 12px 12px 0"></div></div>
+<div><label class="alb" for="pq"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2"/></svg> Fonepay QR</label><div style="display: flex"><span style="display: flex; align-items: center; padding: 0 10px; border: 2px solid #C9D3E3; border-right: 0; border-radius: 12px 0 0 12px; background: #F6F8FB">Rs</span><input id="pq" class="ain" value="306" style="border-radius: 0 12px 12px 0"></div></div></div>
+<div style="display: flex; justify-content: space-between; margin-top: 12px; padding: 10px 12px; background: #E6F4EC; border-radius: 12px; font-size: 14px; color: #1E6B43; font-weight: 600"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E6B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg> Adds up to Rs 806</span><span>Remaining Rs 0</span></div>
+<label class="alb" for="cg" style="margin-top: 12px">Cash given (for change)</label><div style="display: flex; gap: 8px; align-items: center"><input id="cg" class="ain" value="1000" style="width: 140px"><span style="font-size: 15px">Change: <b class="G" style="font-size: 24px">Rs 500</b></span></div>
+<button class="ab suc" style="width: 100%; min-height: 56px; font-size: 17px; margin-top: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mark paid</button>
+</div><div class="acard" style="padding: 22px; text-align: center; border: 3px solid #2F8F5B">
+<span style="display: inline-flex; width: 56px; height: 56px; border-radius: 50%; background: #2F8F5B; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+<h3 class="G" style="margin: 10px 0 0; font-size: 30px; font-weight: 900">Paid! Rs 806</h3>
+<p style="margin: 4px 0 0; font-size: 14px; color: #4A5568">Cash Rs 500 + Fonepay Rs 306</p>
+<div data-picture-slot="contain" style="width: 200px; height: 200px; margin: 16px auto 0; border: 3px solid #16202F; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px">Receipt QR (generated)</div>
+<p class="P" style="margin: 10px 0 0; font-size: 22px; color: #466695">Show the guest: scan for your receipt</p>
+<div style="display: flex; gap: 8px; margin-top: 14px"><button class="ab sec" style="flex: 1">Done</button><button class="ab blu" style="flex: 1">Mark Table 4 free</button></div>
+</div></div>
+
+<h2 class="sh">Split bill</h2>
+<div class="acard" style="padding: 22px; border: 3px solid #16202F">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Split Rs 806 · Table 4</h3>
+  <div role="tablist" style="display: flex; background: #F1EEEA; border-radius: 12px; padding: 3px; gap: 2px">
+    <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button role="tab" aria-selected="{{ m.sel }}" onClick="{{ m.pick }}" class="ab" style="min-height: 40px; {{ m.style }}">{{ m.label }}</button></sc-for>
+  </div></div>
+  <sc-if value="{{ isDish }}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px">
+      <div style="border: 2px solid #466695; border-radius: 16px; padding: 14px; background: #EEF3FA"><div style="display: flex; justify-content: space-between"><b>Part 1</b><span class="bdg" style="background: #E6F4EC; color: #1E6B43">Paid · Cash</span></div><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.8">2 × Momo · Buff<br>1 × Tea · Milk (free)</p><p class="G" style="margin: 6px 0 0; font-size: 26px; font-weight: 900">Rs 324</p></div>
+      <div style="border: 2px solid #F48F27; border-radius: 16px; padding: 14px; background: #FFF3E3"><div style="display: flex; justify-content: space-between"><b>Part 2</b><span class="bdg" style="background: #FDECEA; color: #9B1C1C">Unpaid</span></div><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.8">1 × Kothey Momo · Chicken<br>1 × Iced Tea · Peach</p><p class="G" style="margin: 6px 0 0; font-size: 26px; font-weight: 900">Rs 360</p><button class="ab pri" style="width: 100%; margin-top: 8px">Take payment</button></div>
+      <div style="border: 2px dashed #C9D3E3; border-radius: 16px; padding: 14px"><b>Not assigned yet</b><label style="display: flex; gap: 10px; align-items: center; margin-top: 10px; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #466695; margin: 0">1 × Laphing · Mix + Jhol · Rs 90</label><label style="display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #466695; margin: 0">1 × Tea · Milk · Rs 32</label><button class="ab sec" style="width: 100%; margin-top: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New part from ticked</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ isEqual }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 24px; align-items: center; margin-top: 18px; flex-wrap: wrap"><div><p class="alb">Number of people</p><div style="display: flex; align-items: center; gap: 8px"><button class="ab sec" aria-label="Fewer" style="width: 44px; padding: 0">−</button><span class="G" style="font-size: 28px; font-weight: 900; width: 40px; text-align: center">3</span><button class="ab sec" aria-label="More" style="width: 44px; padding: 0">+</button></div></div>
+    <div style="display: flex; gap: 12px"><div style="border: 2px solid #E8DCCD; border-radius: 14px; padding: 12px 16px"><b>Person 1</b><p class="G" style="margin: 0; font-size: 24px; font-weight: 900">Rs 269</p></div><div style="border: 2px solid #E8DCCD; border-radius: 14px; padding: 12px 16px"><b>Person 2</b><p class="G" style="margin: 0; font-size: 24px; font-weight: 900">Rs 269</p></div><div style="border: 2px solid #E8DCCD; border-radius: 14px; padding: 12px 16px"><b>Person 3</b><p class="G" style="margin: 0; font-size: 24px; font-weight: 900">Rs 268</p></div></div>
+    <p class="note" style="flex-basis: 100%">Odd rupees go to the last part. Each part then picks its own payment method.</p></div>
+  </sc-if>
+  <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 14px; align-items: flex-end; margin-top: 18px; flex-wrap: wrap">
+      <div><label class="alb" for="c1">Part 1</label><input id="c1" class="ain" value="500" style="width: 140px"></div>
+      <div><label class="alb" for="c2">Part 2</label><input id="c2" class="ain" value="200" style="width: 140px"></div>
+      <div><label class="alb" for="c3">Part 3</label><input id="c3" class="ain" value="" placeholder="0" style="width: 140px; border-color: #F48F27"></div>
+      <button class="ab sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add part</button>
+      <div style="padding: 10px 14px; border-radius: 12px; background: #FFF3E3; color: #8A3D00; font-weight: 600">Rs 106 left to assign</div>
+    </div>
+  </sc-if>
+</div>
+
+<h2 class="sh">Staff order entry</h2>
+<div style="display: flex; gap: 20px; align-items: flex-start">
+  <div class="acard" style="flex: 1 1 0; min-width: 0; padding: 20px">
+    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><div role="group" style="display: flex; background: #F1EEEA; border-radius: 12px; padding: 3px"><button class="ab" style="min-height: 38px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1)">Dine-in · Table 7</button><button class="ab" style="min-height: 38px; background: transparent">Takeaway</button></div><div style="position: relative; flex: 1 1 200px"><span style="position: absolute; left: 12px; top: 12px; color: #4A5568"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><input class="ain" aria-label="Search menu" placeholder="Type to find a dish" style="padding-left: 42px"></div></div>
+    <div style="display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap"><span class="bdg" style="background: #16202F; color: #fff; padding: 8px 12px">Food</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">Snacks</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">Hot drinks</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">Cold drinks</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">Mocktails</span><span class="bdg" style="background: #F1EEEA; padding: 8px 12px">New</span></div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px">
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-align: left"><b>Momo</b><span style="font-size: 12px; color: #4A5568">4 options · Rs 140+</span></button>
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px"><b>Thukpa</b><span style="font-size: 12px; color: #4A5568">4 options · Rs 140+</span></button>
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px"><b>Chowmein</b><span style="font-size: 12px; color: #4A5568">4 options · Rs 140+</span></button>
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px"><b>Kothey Momo</b><span style="font-size: 12px; color: #4A5568">4 options · Rs 170+</span></button>
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px"><b>Keema Noodle</b><span style="font-size: 12px; color: #4A5568">2 options · Rs 200</span></button>
+      <button class="ab sec" style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px"><b>Current Sukuti</b><span style="font-size: 12px; color: #4A5568">Rs 200</span></button>
+      <button class="ab" disabled style="min-height: 72px; flex-direction: column; align-items: flex-start; padding: 10px 12px; background: #F1EEEA; color: #6B7280"><b style="text-decoration: line-through">Fulki</b><span style="font-size: 12px">Sold out</span></button>
+    </div>
+    <div style="margin-top: 14px; padding: 14px; border-radius: 14px; background: #EEF3FA; border: 2px solid #9DB3D3">
+      <p style="margin: 0; font-weight: 600">Momo · pick one</p>
+      <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap"><button class="ab sec">Veg 140</button><button class="ab blu">Buff 180</button><button class="ab" disabled style="background: #F1EEEA; color: #9CA3AF; text-decoration: line-through">Pork 200</button><button class="ab sec">Chicken 220</button><input class="ain" aria-label="Note" placeholder="Note (optional)" style="flex: 1 1 160px"><button class="ab pri">Add</button></div>
+    </div>
+  </div>
+  <div class="acard" style="flex: 0 0 340px; padding: 20px; border: 3px solid #16202F">
+    <h3 style="margin: 0; font-size: 20px; font-weight: 600">New order · Table 7</h3>
+    <div style="margin-top: 8px"><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>2 ×</b> Momo<span style="color: #4A5568"> · Buff</span></span><span style="font-weight: 600">Rs 360</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>1 ×</b> Chowmein<span style="color: #4A5568"> · Chicken</span><br><span class="P" style="font-size: 18px; color: #C2600A">“no onion”</span></span><span style="font-weight: 600">Rs 200</span></div><div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1EEEA; font-size: 15px"><span><b>2 ×</b> Lemonade<span style="color: #4A5568"></span></span><span style="font-weight: 600">Rs 240</span></div></div>
+    <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 18px; font-weight: 600"><span>Total</span><span>Rs 800</span></div>
+    <button class="ab pri" style="width: 100%; min-height: 56px; margin-top: 14px">Send to kitchen</button>
+    <p class="note" style="text-align: center">Staff orders skip the Accept step.</p>
+  </div>
+</div>
+
+<h2 class="sh">Takeaway at the counter and back-entry</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+  <div class="acard" style="padding: 22px">
+    <h3 style="margin: 0; font-size: 20px; font-weight: 600">Takeaway details (walk-in or phone)</h3>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px"><div><label class="alb" for="tn2">Name</label><input id="tn2" class="ain" value="Ram"></div><div><label class="alb" for="tp2">Phone <span style="font-weight: 400; color: #4A5568">optional</span></label><input id="tp2" class="ain" placeholder="98XXXXXXXX"></div></div>
+    <p class="alb" style="margin-top: 12px">Pickup</p><div style="display: flex; gap: 8px"><button class="ab blu">Now</button><button class="ab sec">Later: 4:30 PM <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button></div>
+    <p class="alb" style="margin-top: 12px">Payment</p><div style="display: flex; gap: 8px"><button class="ab sec">Pay now</button><button class="ab blu">At pickup</button></div>
+  </div>
+  <div class="acard" style="padding: 22px; border: 2px dashed #8A5A35; background: #FFFBF5">
+    <div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Back-enter a paper order</h3><span class="bdg" style="background: #FFF7EE; color: #8A5A35; border: 1.5px solid #8A5A35">Admin only</span></div>
+    <p class="note" style="margin-top: 4px">For orders taken on paper during an outage. Skips the kitchen, counts in reports, marked “back-entered” in the log.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px"><div><label class="alb" for="bd">Original date</label><input id="bd" class="ain" value="17 Dec 2026"></div><div><label class="alb" for="bt">Original time</label><input id="bt" class="ain" value="11:20 AM"></div><div><label class="alb" for="bw">Table / type</label><select id="bw" class="ain"><option>Table 5</option><option>Takeaway</option></select></div></div>
+    <p class="alb" style="margin-top: 12px">Paid with</p><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="ab blu">Cash</button><button class="ab sec">Fonepay QR</button><button class="ab sec">Mixed</button><button class="ab sec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add dishes (3 added)</button></div>
+  </div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'dish' }; }
+  renderVals() {
+    const list = [['dish', 'By dish'], ['equal', 'Equally'], ['custom', 'Custom amounts']];
+    const modes = list.map(([id, label]) => {
+      const on = this.state.mode === id;
+      return { label, sel: on ? 'true' : 'false', pick: () => this.setState({ mode: id }),
+        style: on ? 'background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 700' : 'background: transparent' };
+    });
+    return { modes, isDish: this.state.mode === 'dish', isEqual: this.state.mode === 'equal', isCustom: this.state.mode === 'custom' };
+  }
+}
+</script>
+</body>
+</html>

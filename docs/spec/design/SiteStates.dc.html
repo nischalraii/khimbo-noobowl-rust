@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Special states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7EE}
+a{color:#16202F}a:hover{color:#466695}
+.w{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.G{font-family:Grandstander,cursive}.P{font-family:'Patrick Hand',cursive}
+.bp,.bs,.bd{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font:900 18px Grandstander,cursive;text-decoration:none;cursor:pointer;box-sizing:border-box;color:#16202F}
+.bp{background:#F48F27;border:0;border-bottom:6px solid #C2600A}
+.bs{background:#fff;border:3px solid #16202F;font-weight:700}
+.bd{background:#16202F;color:#fff;border:0;border-bottom:6px solid #0B1220}
+.card{background:#fff;border:3px solid #16202F;border-radius:20px;box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:2.5px solid #16202F;background:#fff;font:700 16px Grandstander,cursive;color:#16202F;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.in{width:100%;min-height:54px;border:3px solid #16202F;border-radius:14px;padding:0 16px;font:500 17px Grandstander,cursive;color:#16202F;background:#fff;box-sizing:border-box}
+.lbl{display:block;margin-bottom:8px;font:700 16px Grandstander,cursive}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:700 12px Grandstander,cursive;letter-spacing:.5px}
+
+</style>
+</helmet>
+<div class="G" style="color: #16202F; background: #FFF7EE; font-weight: 500; min-height: 100%">
+<div aria-hidden="true" style="height: 40px; background: repeating-linear-gradient(90deg, #466695 0 60px, #fff 60px 120px)"></div>
+<svg viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 24px; margin-top: -1px"><path d="M0 0H1440C1440 13 1410 24 1380 24S1320 13 1320 0C1320 13 1290 24 1260 24S1200 13 1200 0C1200 13 1170 24 1140 24S1080 13 1080 0C1080 13 1050 24 1020 24S960 13 960 0C960 13 930 24 900 24S840 13 840 0C840 13 810 24 780 24S720 13 720 0C720 13 690 24 660 24S600 13 600 0C600 13 570 24 540 24S480 13 480 0C480 13 450 24 420 24S360 13 360 0C360 13 330 24 300 24S240 13 240 0C240 13 210 24 180 24S120 13 120 0C120 13 90 24 60 24S0 13 0 0Z" fill="#466695"/></svg>
+<header class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 6px">
+  <a href="SiteHome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; background: #16202F; color: #FFF7EE; padding: 8px 18px 8px 8px; border-radius: 16px; border-bottom: 6px solid #0B1220">
+    <span data-picture-slot="contain" style="width: 42px; height: 42px; border-radius: 12px; background: #FFF7EE; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #466695">Logo</span>
+    <span style="font-size: 22px; font-weight: 900">Khimbo Noobowl</span>
+  </a>
+  <nav aria-label="Main" style="display: flex; align-items: center; gap: 4px; font-size: 19px; font-weight: 700">
+    <a href="SiteHome.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Home</a>
+    <a href="SiteMenu.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Menu</a>
+    <a href="SiteGallery.dc.html" style="padding: 10px 16px; text-decoration: none; text-decoration-color: #F48F27; text-decoration-thickness: 4px; text-underline-offset: 6px">Gallery</a>
+    <a href="SiteCheckout.dc.html" aria-label="Your order, 3 items" style="display: inline-flex; align-items: center; gap: 10px; margin-left: 8px; padding: 10px 18px; text-decoration: none; background: #F48F27; border-radius: 14px; border-bottom: 5px solid #C2600A; font-weight: 900"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Order<span style="background: #16202F; color: #fff; border-radius: 999px; min-width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px">3</span></a>
+  </nav>
+</header>
+<section class="w" style="padding-top: 28px"><h1 style="margin: 0; font-size: 56px; font-weight: 900">Special states</h1><p class="P" style="margin: 4px 0 0; font-size: 24px; color: #466695">Every “what if” a guest can hit, in the same voice</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 28px"><div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">TABLE QR · TABLE NOT SEATED YET</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #FFE2C2; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8A3D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16M6 10v9M18 10v9M8 6h8"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">Please ask our staff to seat you</h2><p style="margin: 0; font-size: 18px; max-width: 420px">This table isn't open for orders yet. Once our staff seat you, scan the QR again.</p><a class="bs" href="SiteMenu.dc.html">Just browse the menu</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Shown when the "table must be occupied" guard is on and staff haven't marked the table occupied.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">ROUND SENT FROM A TABLE</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #E6F4EC; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1E6B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">Round 2 sent! Order #B14</h2><p style="margin: 0; font-size: 18px; max-width: 420px">Our staff will take a quick look and pass it to the kitchen. Hungry for more? Add another round anytime.</p><a class="bp" href="SiteTable.dc.html">Order another round</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">After a dine-in QR order. No status page: staff bring the food.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">ONLINE ORDERS PAUSED</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><div style="width: 100%; background: #16202F; color: #fff; border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: 16px">⏸ Online orders are paused today. You can still eat in with us!</div><span style="width: 96px; height: 96px; border-radius: 50%; background: #DCE6F4; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F4A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><h2 style="margin: 0; font-size: 32px; font-weight: 900">Takeaway is taking a little nap</h2><p style="margin: 0; font-size: 18px; max-width: 420px">We've paused online orders for now. Pop in and order at the counter, or check back soon.</p></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">The dark bar sits under the awning on every page while paused. Table QR keeps working.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">OUTSIDE OPENING HOURS</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #DCE6F4; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2F4A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">We're closed right now</h2><p style="margin: 0; font-size: 18px; max-width: 420px">Online takeaway opens again at <b>11 AM</b>. Our hours are 11 AM to 8 PM, every day.</p><a class="bs" href="SiteMenu.dc.html">See the menu anyway</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Order page outside the hours set in Settings. Checkout and Add buttons are disabled.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">UNPAID ORDER EXPIRED</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #FDECEA; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9B1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">Order #A31 timed out</h2><p style="margin: 0; font-size: 18px; max-width: 420px">We didn't get a payment screenshot within 15 minutes, so this order was cancelled. Nothing was charged by us.</p><a class="bp" href="SiteCheckout.dc.html">Start again</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Shown if the guest returns to an order that expired without a screenshot.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">PAYMENT NOT FOUND</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #FDECEA; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9B1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">We couldn't find your payment</h2><p style="margin: 0; font-size: 18px; max-width: 420px">Staff checked Fonepay and the payment for #A29 didn't arrive, so the order wasn't sent to the kitchen. Please talk to us at the counter.</p><a class="bs" href="tel:+9779743261091">Call +977 974-3261091</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Shown when staff reject a payment screenshot.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">EMPTY ORDER</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><span style="width: 96px; height: 96px; border-radius: 50%; background: #FFE2C2; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8A3D00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><h2 style="margin: 0; font-size: 34px; font-weight: 900">Your bowl is empty!</h2><p class="P" style="margin: 0; font-size: 24px; color: #466695">Let's fix that…</p><a class="bp" href="SiteMenu.dc.html">Browse the menu</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Cart and checkout with nothing added.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">ITEM SOLD OUT WHILE IN CART</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><div style="width: 100%; text-align: left; background: #FFF3E3; border: 2.5px solid #F48F27; border-radius: 14px; padding: 16px; font-size: 17px; line-height: 1.45"><b>Sorry, Momo · Pork just sold out.</b><br>We took it out of your order. Pick another option?</div><div style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 2px dashed #F2C9A0; opacity: .55; text-decoration: line-through; font-size: 17px"><span>1 × Momo · Pork</span><span>Rs 200</span></div><div style="display: flex; gap: 10px"><a class="bp" href="SiteDish.dc.html">Choose Buff instead</a><a class="bs" href="#">Remove</a></div></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Live sold-out change from the kitchen reaches open carts.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">PAGE NOT FOUND</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><p style="margin: 0; font-size: 120px; font-weight: 900; line-height: 1; color: #F48F27">404</p><h2 style="margin: 0; font-size: 34px; font-weight: 900">This noodle slipped away</h2><p style="margin: 0; font-size: 18px">The page you're looking for isn't here.</p><a class="bp" href="SiteHome.dc.html">Go home</a></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Also used for an old or wrong table QR link.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+  <p style="margin: 0; font-size: 15px; font-weight: 700; color: #466695; letter-spacing: 1px">LOADING</p>
+  <div class="card" style="min-height: 380px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: #fff"><div style="width: 100%; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; gap: 14px; align-items: center"><span style="width: 76px; height: 76px; border-radius: 16px; background: #F1EEEA"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span style="height: 18px; width: 60%; border-radius: 8px; background: #F1EEEA"></span><span style="height: 14px; width: 40%; border-radius: 8px; background: #F1EEEA"></span></span></div><div style="display: flex; gap: 14px; align-items: center"><span style="width: 76px; height: 76px; border-radius: 16px; background: #F1EEEA"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span style="height: 18px; width: 70%; border-radius: 8px; background: #F1EEEA"></span><span style="height: 14px; width: 30%; border-radius: 8px; background: #F1EEEA"></span></span></div></div><p class="P" style="margin: 8px 0 0; font-size: 22px; color: #466695">Stirring the pot…</p></div>
+  <p style="margin: 0; font-size: 14px; color: #4A5568">Skeleton for dish lists while the menu loads.</p>
+</div></div></section><footer style="background: #466695; color: #fff; padding: 40px 0; margin-top: 80px">
+  <div class="w" style="display: flex; justify-content: space-between; align-items: center; gap: 20px">
+    <div><p style="margin: 0; font-size: 32px; font-weight: 900">Slurp. Smile. Repeat.</p><p style="margin: 6px 0 0; font-size: 15px; color: #E4EAF3">Open every day, 11 AM – 8 PM · +977 974-3261091 · khimbonoobowl@gmail.com</p></div>
+    <div style="display: flex; gap: 12px; font-weight: 700">
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">Instagram</a>
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">TikTok</a>
+      <a href="#" style="color: #16202F; background: #fff; border-radius: 14px; padding: 12px 18px; text-decoration: none; border-bottom: 5px solid #C9D3E3">Facebook</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
