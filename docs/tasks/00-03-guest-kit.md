@@ -10,7 +10,7 @@
 - `AGENTS.md`, `docs/REVIEW.md`
 
 ## Build
-- Build `resources/js/components/site/`: striped scalloped awning header, footer, chunky button (56 px, darker bottom edge), outlined card, category chip, dish row with brand-coloured no-photo placeholder, variant/add-on picker, notice bar, specials chalkboard, star rating, receipt card. Cart panel, phone drawer and gallery lightbox can be shells here and finished in their tasks.
+- Build `resources/js/components/site/`: striped scalloped awning header, footer, chunky button (56 px tall, radius 16, 6 px darker bottom edge), outlined card (3 px ink outline, radius 20), category chip, dish row with brand-coloured no-photo placeholder, variant/add-on picker, notice bar, specials chalkboard, star rating, receipt card. Cart panel, phone drawer and gallery lightbox can be shells here and finished in their tasks.
 - Add a `/dev/kit` page showing every component in its states. Only reachable when `APP_ENV` is local or staging; 404 in production.
 
 ## Rules that must hold

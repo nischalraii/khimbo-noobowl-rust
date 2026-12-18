@@ -10,7 +10,7 @@
 - `AGENTS.md`, `docs/REVIEW.md`
 
 ## Build
-- Build `resources/js/components/kit/`: buttons (primary, blue, secondary, ghost, danger, success; 44 px min), inputs, selects, toggles, status badges for every order state and dish state in the PRD, data table with a phone card view, floor-map grid and table tile, kitchen ticket, bill and split editor shells, chart card, sidebar and bottom-tab shells, toasts, confirm dialog.
+- Build `resources/js/components/kit/`: buttons (primary, blue, secondary, ghost, danger, success; 44 px tall, 4 px darker bottom edge), inputs, selects, toggles, status badges for every order state and dish state in the PRD, data table with a phone card view, floor-map grid and table tile, kitchen ticket, bill and split editor shells, chart card, sidebar and bottom-tab shells, toasts, confirm dialog.
 - Wrap the starter's Radix/shadcn primitives where they fit (dialog, dropdown, select).
 - Add them to `/dev/kit` under a Staff section.
 

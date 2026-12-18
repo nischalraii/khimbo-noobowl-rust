@@ -28,7 +28,7 @@
 - Waiting orders excluded from the kitchen query.
 
 ## Done when
-- [ ] An order entered on a phone appears on the kitchen tablet within seconds with a sound.
+- [ ] An order entered on a phone appears on the kitchen tablet within 2 seconds with a sound.
 
 ## Not in this task
 - Anything listed in a later task. Put ideas under Follow-ups in the PR.

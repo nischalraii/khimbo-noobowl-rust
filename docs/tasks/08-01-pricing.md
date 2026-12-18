@@ -30,6 +30,7 @@
 - Custom split not adding up is rejected.
 - Mixed cash 300 + QR 240.
 - Online payment already confirmed is deducted from the balance.
+- Mark dish free sets that line to 0 and is logged.
 
 ## Done when
 - [ ] All pricing tests pass; no UI.

@@ -24,13 +24,23 @@ This repo is the Khimbo Noobowl cafe website: one **Laravel Rust** app (Laravel'
 - Every write action the PRD calls "logged" goes through `ActivityLog::record(staff, action, subject, details)`.
 - Business rules live in `src/services/` (Pricing, Orders, Hours), never inside handlers or React pages.
 - Check `docs/spec/archius.md` before choosing ports, hostnames or file paths.
+- No new dependency (crate or npm package) without a one-line reason in the PR description.
+- Never bump the Laravel Rust version in `Cargo.lock` unless the task says so.
+- Before using a Laravel Rust API, check its docs page (https://laravel.com/rust/docs). Do not invent APIs from Laravel PHP.
+- Stop after opening the PR. Do not start the next task.
 
 ## Before every push
 1. `cargo fmt` and `cargo clippy --all-targets -- -D warnings` are clean.
 2. `cargo test` passes. Add tests for every rule the task lists.
-3. `npm run types:check` and `npm run build` pass.
+3. `npm run check` (or `types:check`, whichever the app has) and `npm run build` pass.
 4. Review your own diff against `docs/REVIEW.md` and fix what fails.
-5. On the home server (Celeron, 3.7 GiB RAM) build with `CARGO_BUILD_JOBS=1`, and prefer `cargo check` and `cargo test` over release builds. CI does the release build.
+5. On the home server (Celeron, 3.7 GiB RAM) build with `CARGO_BUILD_JOBS=1`, keep `[profile.dev] debug = 0` in `Cargo.toml`, and prefer `cargo check` and `cargo test` over release builds. CI does the release build.
+
+## Look and feel (Storybook kitchen)
+- Guest buttons: 56 px tall, radius 16, 6 px darker bottom edge. Guest cards: 3 px ink outline, radius 20.
+- Staff buttons: 44 px tall, 4 px darker bottom edge.
+- Colours and fonts: see task 00-02 and `docs/spec/build-plan.md` "Design system". Match the boards; do not invent a new style.
+- Must look good with NO dish photos (brand-coloured placeholders).
 
 ## Pull request description
 Use `.github/pull_request_template.md`: task id, what changed, the task's "Done when" items as a checklist, how you tested it, open questions, follow-ups.
