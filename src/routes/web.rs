@@ -35,6 +35,15 @@ pub fn routes(route: &mut Router) {
         .middleware((Authenticate, require_role(Role::Admin)))
         .group(|route| {
             route.get("/", admin::show);
+            route.get("/menu", admin::menu::show);
+            route.get("/menu/categories", admin::menu::categories_show);
+            route.post("/menu/categories", admin::menu::category_store);
+            route.post("/menu/categories/reorder", admin::menu::category_reorder);
+            route.post("/menu/categories/{category}/rename", admin::menu::category_rename);
+            route.post("/menu/categories/{category}/hidden", admin::menu::category_hidden);
+            route.post("/menu/categories/{category}/dishes/reorder", admin::menu::dish_reorder);
+            route.post("/menu/dishes/{dish}/hidden", admin::menu::dish_hidden);
+            route.post("/menu/dishes/{dish}/sold-out", admin::menu::dish_sold_out);
             route.get("/settings", admin::settings::show);
             route.post("/settings", admin::settings::update);
         });

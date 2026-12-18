@@ -1,3 +1,4 @@
+pub mod menu;
 pub mod settings;
 
 use laravel::inertia::{self, Page, props};
