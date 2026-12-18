@@ -26,7 +26,7 @@
 - Paying more than the balance rejected; closed bill cannot take payments.
 
 ## Done when
-- [ ] A table's bill is split two ways and paid cash plus QR.
+- [ ] A table's bill is split three ways and each part is paid, one of them part cash and part QR.
 
 ## Not in this task
 - Anything listed in a later task. Put ideas under Follow-ups in the PR.

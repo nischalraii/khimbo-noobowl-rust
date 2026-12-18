@@ -39,3 +39,6 @@ Each board is a self-contained HTML file. Open it in a browser, or read its inli
 | A11 History, A15 Feedback, A16 Staff, A17 Activity log | `AdminTables`; phone: `AdminPhone` |
 
 If a page's board is not obvious, search the boards for the page's title (`grep -il "Discount rules" docs/spec/design/*.html`).
+
+## Handoff bundle
+`handoff-khimbo-freebuff.tar.gz` (Dec 2026) had the same PRD, build plan, page list and design boards as this folder, plus 12 coarser milestone briefs. Those briefs are replaced by `docs/tasks/`; their extra details (component sizes, no-new-dependency rule, `debug = 0`) are merged into `AGENTS.md` and the task files.

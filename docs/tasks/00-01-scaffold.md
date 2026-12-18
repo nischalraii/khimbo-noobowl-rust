@@ -12,11 +12,13 @@
 ## Build
 - Run `laravel new khimbo --rust` and move the generated app to the repo root (keep `docs/`, `AGENTS.md`, `knowledge.md`, `.github/`). Merge the generated `.gitignore` with the existing one.
 - Pin the Laravel Rust version: commit `Cargo.lock` and note the version in `README.md`.
+- Enable the `reverb` feature. Set `[profile.dev] debug = 0` in `Cargo.toml` to keep builds light on the laptop.
 - Use PostgreSQL (`database-postgres` feature) for dev and production, SQLite for tests. Write `.env.example` with placeholders only, including `SERVER_PORT=8010` and `REVERB_SERVER_PORT=8081`.
 - Set the app timezone for display to `Asia/Kathmandu`; keep stored timestamps in UTC.
 - Make sure the binary is named `khimbo` (CI packages `target/release/khimbo`).
 - Write `README.md`: what the app is, dev setup on archius (`CARGO_BUILD_JOBS=1`, `khimbo_dev` database), commands, where the spec lives.
 - Add a `/up` health route returning 200.
+- Check what the front-end type-check script is called (`npm run check` or `npm run types:check`) and make CI and AGENTS.md use that name.
 
 ## Rules that must hold
 - No feature code yet.

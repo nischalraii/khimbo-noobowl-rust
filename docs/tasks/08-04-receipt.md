@@ -12,7 +12,7 @@
 
 ## Build
 - F8: after payment, show a receipt QR (SVG from the Rust `qrcode` crate) for the guest to scan.
-- C10 `/r/{code}`: cafe name, logo, PAN, order number, date and time, items, discounts, total, payment methods; download (print-friendly page or PDF).
+- C10 `/r/{code}`: cafe name, logo, PAN, order number, date and time, items, discounts, total, payment methods; download as an image or a print-friendly page saved as PDF.
 
 ## Rules that must hold
 - `receipt_code` is random and unguessable.
