@@ -21,6 +21,7 @@ import {
     Tag,
     VariantAddonPicker,
 } from '../../components/site';
+import { StaffKitSection } from './StaffKitSection';
 
 const DEMO_PHOTO = `data:image/svg+xml,${encodeURIComponent(
     "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='#FFE2C2'/><circle cx='60' cy='68' r='32' fill='#FFF7EE' stroke='#16202F' stroke-width='5'/><path d='M30 62h60M42 44q8 6 0 12M58 40q8 6 0 12M74 44q8 6 0 12' fill='none' stroke='#466695' stroke-width='4' stroke-linecap='round'/></svg>",
@@ -73,7 +74,7 @@ export default function Kit() {
 
     return (
         <>
-            <Head title="Guest component kit" />
+            <Head title="Component kit" />
 
             <div className="min-h-screen bg-cream font-display font-medium text-ink">
                 <SiteHeader active="home" cartCount={3} onMenuOpen={() => setDrawerOpen(true)} />
@@ -347,6 +348,8 @@ export default function Kit() {
                             </div>
                         </div>
                     </KitSection>
+
+                    <StaffKitSection />
                 </main>
 
                 <SiteFooter />
