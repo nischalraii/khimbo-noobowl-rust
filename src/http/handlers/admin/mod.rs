@@ -1,3 +1,4 @@
+pub mod dish;
 pub mod menu;
 pub mod settings;
 

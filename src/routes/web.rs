@@ -44,6 +44,10 @@ pub fn routes(route: &mut Router) {
             route.post("/menu/categories/{category}/dishes/reorder", admin::menu::dish_reorder);
             route.post("/menu/dishes/{dish}/hidden", admin::menu::dish_hidden);
             route.post("/menu/dishes/{dish}/sold-out", admin::menu::dish_sold_out);
+            route.get("/menu/create", admin::dish::create_show);
+            route.post("/menu", admin::dish::store);
+            route.get("/menu/{dish}", admin::dish::show);
+            route.post("/menu/{dish}", admin::dish::update);
             route.get("/settings", admin::settings::show);
             route.post("/settings", admin::settings::update);
         });
