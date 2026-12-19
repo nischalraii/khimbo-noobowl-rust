@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 
 import { AdminLayout } from '../../components/AdminLayout';
-import { KitIcon, StaffLink, StaffSwitch, formatRs } from '../../components/kit';
+import { KitIcon, StaffIconButton, StaffLink, StaffSwitch, formatRs } from '../../components/kit';
 
 interface CategoryRow {
     id: number;
@@ -253,9 +253,15 @@ export default function AdminMenu({ categories, dishes }: MenuProps) {
                                 public site.
                             </p>
                         </div>
-                        <StaffLink href="/admin/menu/categories" variant="secondary">
-                            Categories
-                        </StaffLink>
+                        <div className="flex flex-wrap gap-2">
+                            <StaffLink href="/admin/menu/categories" variant="secondary">
+                                Categories
+                            </StaffLink>
+                            <StaffLink href="/admin/menu/create">
+                                <KitIcon name="plus" size={18} />
+                                Add dish
+                            </StaffLink>
+                        </div>
                     </div>
                 </section>
 
@@ -338,6 +344,12 @@ export default function AdminMenu({ categories, dishes }: MenuProps) {
                                                         className="border-b border-[#F1EEEA] bg-[#FFF3E3] px-3 py-3 text-center text-[13px] font-semibold whitespace-nowrap text-[#374151]"
                                                     >
                                                         Shown
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="border-b border-[#F1EEEA] bg-[#FFF3E3] px-2 py-3 text-right text-[13px] font-semibold whitespace-nowrap text-[#374151]"
+                                                    >
+                                                        <span className="sr-only">Edit</span>
                                                     </th>
                                                 </tr>
                                             </thead>
@@ -458,6 +470,21 @@ export default function AdminMenu({ categories, dishes }: MenuProps) {
                                                                 size="compact"
                                                             />
                                                         </td>
+                                                        <td
+                                                            className={`px-2 py-1.5 text-right align-middle ${
+                                                                index < categoryDishes.length - 1
+                                                                    ? 'border-b border-[#F1EEEA]'
+                                                                    : ''
+                                                            }`}
+                                                        >
+                                                            <StaffIconButton
+                                                                label={`Edit ${dish.name}`}
+                                                                variant="ghost"
+                                                                href={`/admin/menu/${dish.id}`}
+                                                            >
+                                                                <KitIcon name="edit" size={18} />
+                                                            </StaffIconButton>
+                                                        </td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -509,6 +536,13 @@ export default function AdminMenu({ categories, dishes }: MenuProps) {
                                                     <span className="shrink-0 text-sm whitespace-nowrap">
                                                         {priceLabel(dish)}
                                                     </span>
+                                                    <StaffIconButton
+                                                        label={`Edit ${dish.name}`}
+                                                        variant="ghost"
+                                                        href={`/admin/menu/${dish.id}`}
+                                                    >
+                                                        <KitIcon name="edit" size={18} />
+                                                    </StaffIconButton>
                                                 </div>
                                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-[52px] text-[13px] text-[#374151]">
                                                     <span>{renderOptions(dish)}</span>
